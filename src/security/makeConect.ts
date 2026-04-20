@@ -2,7 +2,7 @@ import AuthStore from "../state_manager/AuthStore.ts";
 import {apiFetch} from "../storage/api/storageApi.ts";
 
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || `http://localhost/api/`;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || `/api/`;
 
 export const makeRegistration: (username: string, password: string, name: string) => Promise<boolean> = async (username: string, password: string, name: string) => {
     const {setAuth, setLogin} = AuthStore

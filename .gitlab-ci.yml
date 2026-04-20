@@ -17,6 +17,7 @@ services:
   - name: docker:24.0.5-dind
     alias: docker
 
+#todo сделать условие только для ветки main
 build-docker-frontend:
   stage: package-docker
   image: docker:24.0.5
