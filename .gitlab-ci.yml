@@ -1,0 +1,33 @@
+stages:
+  - package-docker
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+
+variables:
+  VERSION: "1.0.0"
+  DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_TLS_CERTDIR: ""
+
+services:
+  - name: docker:24.0.5-dind
+    alias: docker
+
+build-docker-frontend:
+  stage: package-docker
+  image: docker:24.0.5
+  script:
+    - echo "Авторизуемся в GitLab Registry..."
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+
+    - echo "Собираем Docker образ фронтенда..."
+    - docker build -t $CI_REGISTRY_IMAGE/frontend:$VERSION .
+    - docker build -t $CI_REGISTRY_IMAGE/frontend:latest .
+
+    - echo "Отправляем образы фронтенда на витрину..."
+    - docker push $CI_REGISTRY_IMAGE/frontend:$VERSION
+    - docker push $CI_REGISTRY_IMAGE/frontend:latest
