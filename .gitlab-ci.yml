@@ -17,8 +17,10 @@ services:
   - name: docker:24.0.5-dind
     alias: docker
 
-#todo сделать условие только для ветки main
+
 build-docker-frontend:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
   stage: package-docker
   image: docker:24.0.5
   script:
