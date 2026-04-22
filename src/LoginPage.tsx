@@ -1,4 +1,3 @@
-import './App.css'
 import {ChangeEvent, useState} from "react";
 import {makeLogin, makeRegistration} from "./security/makeConect.ts";
 import {observer} from "mobx-react-lite";

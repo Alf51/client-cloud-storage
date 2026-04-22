@@ -1,3 +1,1 @@
-API_VERSION=api
-HOST=http://localhost:8080/
-BASE_URL=HOST+API_VERSION
+VITE_BASE_URL=localhost:8080/api/

@@ -2,7 +2,7 @@ import AuthStore from "../state_manager/AuthStore.ts";
 import {apiFetch} from "../storage/api/storageApi.ts";
 
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || `/api/`;
+const API_BASE_URL = import.meta.env.VITE_BASE_URL || `/api/`;
 
 export const makeRegistration: (username: string, password: string, name: string) => Promise<boolean> = async (username: string, password: string, name: string) => {
     const {setAuth, setLogin} = AuthStore
@@ -23,11 +23,12 @@ export const makeRegistration: (username: string, password: string, name: string
         return true;
     } else {
 
-        const body: string = await result.json()
-        const message = JSON.stringify(body)
 
         switch (result.status) {
             case 400: {
+                const body: string = await result.json()
+                const message = JSON.stringify(body)
+                console.warn(message)
                 alert("ошибки валидации: " + message)
                 break
             }
@@ -35,14 +36,9 @@ export const makeRegistration: (username: string, password: string, name: string
                 alert('Логин= ' + username + ' занят')
                 break
             }
-            default: {
-                alert('Неизвестная ошибка')
-            }
         }
 
-
-        //todo может это логировать, а по коду выводить локализованное сообщение ? Это пока заглушка
-        console.warn(message)
+        console.warn(result)
         return false;
     }
 }
@@ -72,16 +68,16 @@ export const makeLogin: (login: string, password: string) => Promise<boolean> = 
         return true
     } else {
 
-        const body: string = await result.json()
-        const message = JSON.stringify(body)
-
         switch (result.status) {
             case 400: {
+                const body: string = await result.json()
+                const message = JSON.stringify(body)
                 alert("ошибки валидации: " + message)
                 break
             }
-            default: {
-                alert('Неизвестная ошибка')
+            case 404: {
+                alert('пользователь не найден')
+                break
             }
         }
 
