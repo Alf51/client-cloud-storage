@@ -1,10 +1,10 @@
 import {observer} from "mobx-react-lite";
 import {useCallback, useState} from "react";
-import {StorageObject, StorageResourceType} from "../storage/api/storageApi.ts";
 import {ResourceToolbar} from "./ResourceToolbar.tsx";
-import {ObjectsList} from "./ObjectsList.tsx";
-import SearchStore from "../state_manager/SearchStore.ts";
-import StorageStore from "../state_manager/StorageStore.ts";
+import StorageStore from "../../storage/store/StorageStore";
+import {StorageObject, StorageResourceType} from "../../storage/api/storageApi";
+import SearchStore from "../../search/store/SearchStore";
+import {ObjectsList} from "../../../common/components/ObjectsList";
 
 interface SearchExplorerProps {
     onNavigateToDrive: () => void;

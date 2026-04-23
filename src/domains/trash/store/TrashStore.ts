@@ -1,6 +1,6 @@
-import {TrashResourcesDto} from "../storage/api/storageApi.ts";
 import {makeAutoObservable, runInAction} from "mobx";
-import {getTrash} from "../storage/storage.ts";
+import {TrashResourcesDto} from "../../storage/api/storageApi.ts";
+import {getTrash} from "../../storage/storage.ts";
 
     class TrashStore {
         private trashObjects: TrashResourcesDto[] = [];

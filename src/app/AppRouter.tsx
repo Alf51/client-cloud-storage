@@ -1,10 +1,10 @@
 import {Navigate, Route, Routes} from "react-router-dom";
-import CloudWorkspace from "./CloudWorkspace.tsx";
-import LoginPage from "../LoginPage.tsx";
-import AuthStore from "../state_manager/AuthStore.ts";
-import {makeMe} from "../security/makeConect.ts";
-import {useEffect} from "react";
 import {observer} from "mobx-react-lite";
+import {useEffect} from "react";
+import AuthStore from "../domains/auth/AuthStore.ts";
+import {makeMe} from "../domains/security/apiClient.ts";
+import LoginPage from "../pages/LoginPage/LoginPage.tsx";
+import CloudWorkspace from "../pages/CloudWorkspace/CloudWorkspace.tsx";
 
 export const AppRouter = observer(() => {
 
@@ -14,7 +14,7 @@ export const AppRouter = observer(() => {
             AuthStore.setAuth(true)
         } ).catch(
             error => {
-                console.warn("авторизации: " + error)
+                console.warn("ошибка авторизации авторизации: " + error)
                 AuthStore.clearData()
             }
         )

@@ -1,10 +1,10 @@
 import {observer} from "mobx-react-lite";
-import {logout} from "../security/makeConect.ts";
-import {StorageExplorer} from "./storageExplorer.tsx";
 import {useState} from "react";
-import {TrashExplorer} from "./TrashExplorer.tsx";
-import {SearchExplorer} from "./SearchExplorer.tsx";
-import SearchStore from "../state_manager/SearchStore.ts";
+import {StorageExplorer} from "../../domains/security/components/StorageExplorer.tsx";
+import {TrashExplorer} from "../../domains/trash/components/TrashExplorer.tsx";
+import {SearchExplorer} from "../../domains/security/components/SearchExplorer.tsx";
+import SearchStore from "../../domains/search/store/SearchStore.ts";
+import {logout} from "../../domains/security/apiClient.ts";
 
 
 type ViewMode = 'DRIVE' | 'TRASH' | 'SEARCH';

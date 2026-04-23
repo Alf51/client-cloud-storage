@@ -1,8 +1,8 @@
 import {observer} from "mobx-react-lite";
 import React, {useRef, useState} from "react";
-import StorageStore from "../state_manager/StorageStore.ts";
-import {createEmptyDir, upload} from "../storage/storage.ts";
 import {CreateDirModal} from "./CreateDirModal.tsx";
+import {createEmptyDir, upload} from "../../storage/storage.ts";
+import StorageStore from "../../storage/store/StorageStore.ts";
 
 export const UploadButton = observer(() => {
     const [isDirMode, setIsDirMode] = useState(false);

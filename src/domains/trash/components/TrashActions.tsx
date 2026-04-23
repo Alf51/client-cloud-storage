@@ -1,7 +1,7 @@
-import {deleteResource, restoreObject} from "../storage/storage.ts";
-import '../css/storage.css'
-import TrashStore from "../state_manager/TrashStore.ts";
-import {ConflictError} from "../storage/exeptions/exeptions.ts";
+import '../../../common/css/storage.css'
+import TrashStore from "../store/TrashStore.ts";
+import {deleteResource, restoreObject} from "../../storage/storage";
+import {ConflictError} from "../../storage/exeptions/exeptions";
 
 interface FileActionsProps {
     uuid: string;

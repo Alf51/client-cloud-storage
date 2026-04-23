@@ -1,6 +1,6 @@
 import {makeAutoObservable, runInAction} from "mobx";
-import {StorageObject} from "../storage/api/storageApi.ts";
-import {getDirContentInfo} from "../storage/storage.ts";
+import {StorageObject} from "../api/storageApi.ts";
+import {getDirContentInfo} from "../storage.ts";
 
 class StorageStore {
     storageObjects: StorageObject[] = [];

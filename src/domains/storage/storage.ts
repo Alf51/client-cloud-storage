@@ -13,12 +13,18 @@ interface ErrorAnswer {
 
 const checkResponseForErrors = async (response: Response) => {
     if (!response.ok) {
+        let errorMessage = `Ошибка HTTP: ${response.status} ${response.statusText}`; // Дефолтная ошибка
+
         try {
             const errorData: ErrorAnswer = await response.json();
-            throw new Error(errorData.message);
+            if (errorData.message) {
+                errorMessage = errorData.message;
+            }
         } catch (e) {
-            throw new Error(`Ошибка HTTP: ${response.status} ${response.statusText}`);
+            console.warn(e)
         }
+
+        throw new Error(errorMessage);
     }
 };
 
@@ -32,14 +38,12 @@ export const upload = async (files: File[], targetPath: string): Promise<boolean
         data.append('file', f);
     });
 
-    //todo URL давай из переменных окружения в будущем брать
     const result = await apiFetch(`${API_BASE_URL}resource?path=${targetPath}`, {
         method: 'Post',
         body: data
     })
 
 
-    //todo это мок, пройтись свитч как в тз
     switch (result.status) {
         case 201: {
             alert("Файлы загружены")
@@ -69,7 +73,7 @@ export const upload = async (files: File[], targetPath: string): Promise<boolean
 export const getDirContentInfo: (path: string) => Promise<StorageObject[]> = async (path) => {
     const result = await apiFetch(`${API_BASE_URL}directory?path=${path}`, {
         method: 'Get',
-    } )
+    })
 
     if (!result.ok && !(result.status === 401)) {
         throw Error(`Ошибка HTTP: ${result.status}`)
@@ -83,7 +87,7 @@ export const getTrash: () => Promise<TrashResourcesDto[]> = async () => {
         method: 'Get',
     })
 
-    checkResponseForErrors(result)
+    await checkResponseForErrors(result)
 
     return result.json()
 }
@@ -94,7 +98,7 @@ export const getResourceInfo: (path: string) => Promise<StorageObject> = async (
         method: 'Get',
     })
 
-    checkResponseForErrors(result)
+    await checkResponseForErrors(result)
 
     return await result.json()
 }
@@ -106,7 +110,7 @@ export const markAsDelete: (path: string) => Promise<boolean> = async (path) => 
         method: 'Delete',
     })
 
-    checkResponseForErrors(result)
+    await checkResponseForErrors(result)
 
     return true
 }
@@ -129,7 +133,7 @@ export const moveObject: (from: string, to: string) => Promise<StorageObject> = 
         body: json
     })
 
-    checkResponseForErrors(result)
+    await checkResponseForErrors(result)
 
     return result.json()
 }
@@ -181,7 +185,7 @@ export const deleteResource: (uuid: string) => Promise<boolean> = async (uuid: s
         body: json
     })
 
-    checkResponseForErrors(result)
+    await checkResponseForErrors(result)
 
     return true;
 }
@@ -207,7 +211,7 @@ export const downloadResource: (path: string) => Promise<void> = async (path) =>
         method: 'Get',
     })
 
-    checkResponseForErrors(result)
+    await checkResponseForErrors(result)
 
     let fileName = 'fileDefault'
     const disposition = result.headers.get('Content-Disposition')
@@ -240,15 +244,15 @@ export const downloadResource: (path: string) => Promise<void> = async (path) =>
     window.URL.revokeObjectURL(downloadUrl);
 }
 
-    export const fetchSearchResults: (query: string) => Promise<StorageObject[]> = async (query) => {
-        const result = await apiFetch(`${API_BASE_URL}resource/search?query=${query}`, {
-            method: 'Get',
-        })
+export const fetchSearchResults: (query: string) => Promise<StorageObject[]> = async (query) => {
+    const result = await apiFetch(`${API_BASE_URL}resource/search?query=${query}`, {
+        method: 'Get',
+    })
 
-        checkResponseForErrors(result)
+    await checkResponseForErrors(result)
 
-        return result.json()
-    }
+    return result.json()
+}
 
 
 

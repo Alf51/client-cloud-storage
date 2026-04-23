@@ -1,6 +1,6 @@
-import {StorageObject} from "../storage/api/storageApi.ts";
 import {makeAutoObservable, runInAction} from "mobx";
-import {fetchSearchResults} from "../storage/storage.ts";
+import {StorageObject} from "../../storage/api/storageApi";
+import {fetchSearchResults} from "../../storage/storage";
 
 class SearchStore {
     searchResults: StorageObject[] = [];

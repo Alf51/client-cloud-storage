@@ -1,4 +1,4 @@
-import AuthStore from "../../state_manager/AuthStore.ts";
+import AuthStore from "../../auth/AuthStore.ts";
 
 export interface StorageObject {
     path: string;
@@ -45,7 +45,7 @@ export const apiFetch = async (url: string, options: RequestInit = {}): Promise<
     });
 
     if (response.status === 401) {
-        console.warn(`[API INTERCEPTOR] 401 Unauthorized поймана на урле: ${url}. Очищаем стор.`);
+        console.info(`[API INTERCEPTOR] 401 Unauthorized поймана на урле: ${url}. Очищаем стор.`);
         AuthStore.clearData();
         throw new Error("401 Unauthorized");
     }

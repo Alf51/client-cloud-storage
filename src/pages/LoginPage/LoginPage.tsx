@@ -1,7 +1,7 @@
 import {ChangeEvent, useState} from "react";
-import {makeLogin, makeRegistration} from "./security/makeConect.ts";
 import {observer} from "mobx-react-lite";
-import styles from './css/LoginPage.module.css';
+import styles from '../css/LoginPage.module.css';
+import {makeLogin, makeRegistration} from "../../domains/security/apiClient.ts";
 
 type AuthMode = 'LOGIN' | 'REGISTER';
 

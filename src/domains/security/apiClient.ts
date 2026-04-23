@@ -1,5 +1,5 @@
-import AuthStore from "../state_manager/AuthStore.ts";
-import {apiFetch} from "../storage/api/storageApi.ts";
+import AuthStore from "../auth/AuthStore";
+import {apiFetch} from "../storage/api/storageApi";
 
 
 const API_BASE_URL = import.meta.env.VITE_BASE_URL || `/api/`;

@@ -4,7 +4,6 @@ interface PathProps {
 }
 
 export function NavigatePanel(props: PathProps) {
-    //todo разбить массив, сохранив суфикс / + сделать кликабельными элементы массива, чтобы сразу переходить на нужный уровень вложености папок
     const splitPath = props.path.split('/').map(dirName => dirName + '/');
 
     const pathWithoutLastDir = (): string => {

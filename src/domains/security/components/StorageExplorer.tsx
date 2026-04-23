@@ -1,13 +1,13 @@
-import StorageStore from "../state_manager/StorageStore.ts";
 import {observer} from "mobx-react-lite";
-import {ObjectsList} from "./ObjectsList.tsx";
 import {NavigatePanel} from "./NavigatePanel.tsx";
 import {useCallback, useEffect, useState} from "react";
 import {UploadButton} from "./UploadButton.tsx";
-import {FileUploaderZone} from "./fileUploaderZone.tsx";
-import "../css/storage.css";
-import {StorageResourceType, StorageObject} from "../storage/api/storageApi.ts";
+import {FileUploaderZone} from "./FileUploaderZone.tsx";
+import "../../../pages/css/LoginPage.module.css";
 import {ResourceToolbar} from "./ResourceToolbar.tsx";
+import {StorageObject, StorageResourceType} from "../../storage/api/storageApi";
+import StorageStore from "../../storage/store/StorageStore";
+import {ObjectsList} from "../../../common/components/ObjectsList";
 
 export const StorageExplorer = observer(() => {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);

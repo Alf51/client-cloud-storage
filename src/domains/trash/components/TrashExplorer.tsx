@@ -1,9 +1,9 @@
 import {observer} from "mobx-react-lite";
-import {ObjectsList} from "./ObjectsList.tsx";
-import {StorageResourceType, TrashResourcesDto} from "../storage/api/storageApi.ts";
-import TrashStore from "../state_manager/TrashStore.ts";
+import TrashStore from "../store/TrashStore.ts";
 import {useEffect, useState} from "react";
 import {TrashToolbar} from "./TrashToolbar.tsx";
+import {StorageResourceType, TrashResourcesDto} from "../../storage/api/storageApi";
+import {ObjectsList} from "../../../common/components/ObjectsList";
 
 export const TrashExplorer = observer(() => {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);

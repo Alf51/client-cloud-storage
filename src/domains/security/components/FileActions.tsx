@@ -1,9 +1,9 @@
 import {useState} from "react";
-import {StorageObject} from "../storage/api/storageApi.ts";
-import {downloadResource, getResourceInfo, markAsDelete, moveObject} from "../storage/storage.ts";
-import '../css/storage.css'
-import StorageStore from "../state_manager/StorageStore.ts";
+import '../../../common/css/storage.css'
 import {MoveFileModal} from "./MoveFileModal.tsx";
+import {StorageObject} from "../../storage/api/storageApi";
+import {downloadResource, getResourceInfo, markAsDelete, moveObject} from "../../storage/storage";
+import StorageStore from "../../storage/store/StorageStore";
 
 interface FileActionsProps {
     fullPath: string;

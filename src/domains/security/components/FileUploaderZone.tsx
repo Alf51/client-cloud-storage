@@ -1,7 +1,7 @@
 import React, {useState} from "react";
-import {upload} from "../storage/storage.ts";
-import "../css/storage.css";
-import StorageStore from "../state_manager/StorageStore.ts";
+import "../../../common/css/storage.css";
+import {upload} from "../../storage/storage.ts";
+import StorageStore from "../../storage/store/StorageStore.ts";
 
 
 interface FileUploaderZoneProps {
