@@ -3,10 +3,13 @@ stages:
 
 workflow:
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"' #  экономим минуты GitLab'а
+
     - if: '$CI_COMMIT_BRANCH == "main"'
-      when: always
+
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+
+    - when: never
 
 variables:
   VERSION: "1.0.0"
