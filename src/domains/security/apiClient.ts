@@ -50,7 +50,7 @@ export const makeLogin: (login: string, password: string) => Promise<boolean> = 
     const username = String(login)
     const json = JSON.stringify({username, password});
 
-    const result = await apiFetch(
+    const result = await fetch(
         `${API_BASE_URL}auth/sign-in`,
         {
             method: 'POST',
@@ -75,8 +75,12 @@ export const makeLogin: (login: string, password: string) => Promise<boolean> = 
                 alert("ошибки валидации: " + message)
                 break
             }
-            case 404: {
-                alert('пользователь не найден')
+            case 401: {
+                alert('неверные данные (такого пользователя нет, или пароль неправильный)')
+                break
+            }
+            default : {
+                alert('ошибка')
                 break
             }
         }
@@ -107,10 +111,6 @@ export const logout: () => Promise<boolean> = async () => {
         console.info("LOGOUT_SUCCESS: login=" + login)
     } else {
         switch (result.status) {
-            case 401: {
-                console.info('Запрос исполняется неавторизованным юзером')
-                break
-            }
             default: {
                 alert('Неизвестная ошибка')
             }
